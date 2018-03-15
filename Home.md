@@ -30,10 +30,10 @@ But, I expected to see the pens to be one-bit-per-pen (or eraser), so I will sho
 ` 00000010 11010010 00000101 >00000010< 00000000 11010101 00000000 ...` pen '4' UP  
 ` 00000010 11010010 00000101 >00000100< 00000000 11010011 00000000 ...` eraser '3' UP  
 ` 00000010 11010010 00000101 >00001000< 00000000 11011111 00000000 ...` pen '2' UP  
-` 00000010 11010010 00000101 >00010000< 00000000 11000111 00000000 ...` pen '1' UP 
-`|  ^ reportID                  ^ this is it       v^ checksum?   |`
-`00000010 11010010 00000110 00000001 00000000 11010101 00000000` - button '1'
-`                                ^^^-- buttons 1,2,3           `
+` 00000010 11010010 00000101 >00010000< 00000000 11000111 00000000 ...` pen '1' UP  
+`|  ^ reportID                  ^ this is it       v^ checksum?   |`  
+`00000010 11010010 00000110 00000001 00000000 11010101 00000000` - button '1'  
+`                                ^^^-- buttons 1,2,3           `  
 
 
 As you can see, we can find out if a tool was picked up. Actually, we can handle multiple tools at once (take that, official drivers). But, we still don't fully understand the protocol. What are bytes 2 and 3? byte 5? how is the checksum calculated? And how can we blink the LEDs?
@@ -58,8 +58,8 @@ RAW DATA OUT > [0x02,0xd2,0x07,0xff,0x08,0x22,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 ^ so we were right about the tool signals; And guess what the OUT message is? a LED command! YAY! (and it works :D)
 
 So, let's look at the binary representation:  
-` 00000010 11010010 00000111 11111111 00001000 00100010 00000000 ...` - LED '2' ON
-`|  ^ report ID ^??   ^ command?  ^???  ^which LED ^checksum?  |`
+` 00000010 11010010 00000111 11111111 00001000 00100010 00000000 ...` - LED '2' ON  
+`|  ^ report ID ^??   ^ command?  ^???  ^which LED ^checksum?  |`  
 
 Now we can replay these messages to control the LEDs - but just one at a time. So we should try to understand the protocol. Fortunately, there is this thing and some similar ones in the log (emphasis added):  
 `
