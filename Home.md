@@ -42,7 +42,8 @@ As you can see, we can find out if a tool was picked up. Actually, we can handle
 This is where we need the official software, and some device to run it. So I installed Fedora LXDE on my BayTrail android tablet (the driver segfaults on lubuntu), and used the SBDiagnostics elf file.
 
 It was actually really useful, especially if you enabled all the debug logging.
-Of course, the log is in the repo: **TODO**
+Of course, the log is in the repo: https://github.com/Mis012/openSMART/blob/master/SMARTBoardService.log  
+btw, Gedit with Vala syntax highlighting is slightly helpful, but custom syntax highlighting would be nice.
 ```
 RAW DATA IN  < [0x02,0xc3,0x00,0x61,0x80,0x00,0x22,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00]
 RAW DATA OUT > [0x02,0xe1,0x00,0x01,0xe0,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00] 
