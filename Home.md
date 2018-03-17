@@ -81,5 +81,9 @@ So, now we can look back at the messages from the start:
  00000010  11010010  00000101 00000000 00000000  11010111  00000000 ...  
                     |command | tools  | ???    | 
 ```
+
+***
+
+Ok, so I have managed to find out what the checksum is - just a plain old XOR. I have written a little C program to make the checksum: https://github.com/Mis012/openSMART/blob/master/xor.c
 So, that's all for now. Thanks for reading :)
 P.S sorry for the ascii art comments being weird, Markdown seems to HATE monospace or more than one space between chars.
